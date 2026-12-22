@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+                          http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+
+    <group name="General">
+        <!-- Which of the 5 graph lines are shown by default. Also
+             live-toggleable by clicking a ring gauge or compact legend
+             entry: this just persists that choice across sessions. -->
+        <entry name="showGpu" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="showMem" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="showTemp" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="showPower" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="showCpu" type="Bool">
+            <default>true</default>
+        </entry>
+        <!-- Only has an effect on hosts that report an NPU. -->
+        <entry name="showNpu" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <!-- Process list filters. llmOnly true = today's default behavior
+             (only recognized llama.cpp/ollama/vllm entries). false shows
+             every GPU process nvtop-style, filtered by user/type. -->
+        <entry name="llmOnly" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="filterUser" type="String">
+            <default>All Users</default>
+        </entry>
+        <!-- Process type filter: a process is listed if it matches any checked type.
+             All checked (the default) lists everything. filterNpu only exists on
+             hosts with an NPU. Replaces the old single-choice "filterType". -->
+        <entry name="filterGraphic" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="filterCompute" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="filterNpu" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <!-- Which strata model the widget's Start button launches
+             (qwen4 | uncensored). Only meaningful while no strata server
+             is running; the choice persists across sessions. -->
+        <entry name="strataModel" type="String">
+            <default>qwen4</default>
+        </entry>
+    </group>
+</kcfg>

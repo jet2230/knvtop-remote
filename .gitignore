@@ -1,0 +1,5 @@
+# built packages (scripts/build-plasmoid.sh)
+*.plasmoid
+# dev cruft
+__pycache__/
+.ruff_cache/

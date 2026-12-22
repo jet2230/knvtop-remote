@@ -1,0 +1,18 @@
+[Unit]
+Description=SSH tunnel: this machine 127.0.0.1:18039 -> bob 127.0.0.1:8039 (nvstats HTTP API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Read-only telemetry path for the knvtop REMOTE widget. The endpoint
+# stays loopback on both ends: bob's nvstats HTTP API binds 127.0.0.1
+# only (NVSTATS_HTTP=1); no token needed behind loopback+SSH.
+# Uses bob@192.168.0.76 explicitly so no ~/.ssh/config entry is needed;
+# if you have a "Host bob" alias, you may replace it with just "bob".
+# Requires passwordless SSH (key) to bob — ask Zakir to add your key.
+ExecStart=/usr/bin/ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new -L 18039:127.0.0.1:8039 bob@192.168.0.76
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
